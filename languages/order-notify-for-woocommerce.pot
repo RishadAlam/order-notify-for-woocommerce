@@ -1,0 +1,262 @@
+# Copyright (C) 2026 Hookstack
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Order Notify for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/order-notify-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-06-02T19:39:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: order-notify-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: order-notify-for-woocommerce.php
+#: src/Admin/Menu.php:68
+msgid "Order Notify for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: order-notify-for-woocommerce.php
+msgid "https://wordpress.org/plugins/order-notify-for-woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: order-notify-for-woocommerce.php
+msgid "Send automatic WhatsApp notifications to WooCommerce customers on order status changes via the Meta WhatsApp Business Cloud API."
+msgstr ""
+
+#. Author of the plugin
+#: order-notify-for-woocommerce.php
+msgid "Hookstack"
+msgstr ""
+
+#: order-notify-for-woocommerce.php:36
+msgid "Order Notify for WooCommerce: run \"composer install\" to generate the autoloader before activating the plugin."
+msgstr ""
+
+#: src/Admin/Menu.php:69
+msgid "Order Notify"
+msgstr ""
+
+#: src/Admin/Pages/DashboardPage.php:51
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#. translators: %s: site name.
+#: src/Http/Controllers/ConnectionController.php:75
+msgid "This is a test message from %s — Order Notify for WooCommerce is working correctly!"
+msgstr ""
+
+#: src/Http/Kernel.php:80
+msgid "This route has no authorization middleware. Add ->middleware(...) or mark it ->public() explicitly."
+msgstr ""
+
+#: src/Http/Middleware/HandleCors.php:55
+msgid "Cross-origin requests from this origin are not allowed."
+msgstr ""
+
+#: src/Http/Middleware/RequireCapability.php:57
+#: src/Http/Requests/FormRequest.php:89
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: src/Http/Middleware/VerifyNonce.php:38
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:109
+msgid "The %s field is required."
+msgstr ""
+
+#: src/Http/Requests/FormRequest.php:128
+msgid "The submitted data is invalid."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:165
+msgid "The %s field must be a string."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:170
+msgid "The %s field must be an integer."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:175
+msgid "The %s field must be a valid email address."
+msgstr ""
+
+#. translators: %s: form field name.
+#: src/Http/Requests/FormRequest.php:180
+msgid "The %s field must be a valid URL."
+msgstr ""
+
+#. translators: 1: form field name, 2: maximum length.
+#: src/Http/Requests/FormRequest.php:190
+msgid "The %1$s field may not be longer than %2$d characters."
+msgstr ""
+
+#. translators: 1: form field name, 2: minimum length.
+#: src/Http/Requests/FormRequest.php:199
+msgid "The %1$s field must be at least %2$d characters."
+msgstr ""
+
+#: src/Http/Router.php:379
+msgid "An unexpected error occurred while handling the request."
+msgstr ""
+
+#: src/Providers/AdminServiceProvider.php:62
+msgid "Settings"
+msgstr ""
+
+#. translators: 1: order number, 2: formatted order total.
+#: src/Services/OrderNotifier.php:173
+msgid "New order #%1$s received — total %2$s."
+msgstr ""
+
+#: src/Services/TemplateEngine.php:97
+msgid ""
+"Hi {customer_name},\n"
+"\n"
+"We've received your order #{order_id}.\n"
+"\n"
+"Items: {order_items}\n"
+"Total: {order_total}\n"
+"\n"
+"Thank you for shopping with {site_name}!"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:98
+msgid ""
+"Hi {customer_name},\n"
+"\n"
+"Payment is confirmed for order #{order_id}.\n"
+"Amount: {order_total}\n"
+"\n"
+"We're now preparing your order."
+msgstr ""
+
+#: src/Services/TemplateEngine.php:99
+msgid ""
+"Hi {customer_name},\n"
+"\n"
+"Order #{order_id} is now being processed.\n"
+"\n"
+"View it here: {order_url}"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:100
+msgid ""
+"Good news {customer_name}! Order #{order_id} has shipped.\n"
+"\n"
+"Thank you for shopping with {site_name}."
+msgstr ""
+
+#: src/Services/TemplateEngine.php:101
+msgid ""
+"Your order #{order_id} has been completed.\n"
+"\n"
+"We hope you love it — thank you, {site_name}!"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:102
+msgid ""
+"Hi {customer_name},\n"
+"\n"
+"Your order #{order_id} has been cancelled.\n"
+"\n"
+"If this is unexpected, please contact us."
+msgstr ""
+
+#: src/Services/TemplateEngine.php:103
+msgid ""
+"Hi {customer_name},\n"
+"\n"
+"A refund has been issued for order #{order_id}.\n"
+"\n"
+"Please allow a few business days for it to appear."
+msgstr ""
+
+#: src/Services/TemplateEngine.php:116
+msgid "New order"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:117
+msgid "Payment confirmed"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:118
+msgid "Order processing"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:119
+msgid "Order shipped"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:120
+msgid "Order completed"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:121
+msgid "Order cancelled"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:122
+msgid "Order refunded"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:135
+msgid "Order number"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:136
+msgid "Customer full name"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:137
+msgid "Formatted order total"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:138
+msgid "Comma-separated items and quantities"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:139
+msgid "Link for the customer to view the order"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:140
+msgid "Your store name"
+msgstr ""
+
+#. translators: 1: product name, 2: quantity.
+#: src/Services/TemplateEngine.php:181
+msgid "%1$s x%2$d"
+msgstr ""
+
+#: src/Services/TemplateEngine.php:191
+msgid "there"
+msgstr ""
+
+#: src/Services/WhatsAppApi.php:98
+msgid "WhatsApp API credentials are not configured."
+msgstr ""
+
+#: src/Services/WhatsAppApi.php:172
+msgid "Phone Number ID and Access Token are both required."
+msgstr ""
+
+#: src/Services/WhatsAppApi.php:246
+msgid "Unknown WhatsApp API error."
+msgstr ""
+
+#: src/Support/Facades/Facade.php:67
+msgid "The facade application has not been set."
+msgstr ""
