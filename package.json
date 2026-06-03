@@ -11,6 +11,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
+		"build:zip": "bash scripts/build-zip.sh",
 		"preview": "vite preview",
 		"ts-check": "tsc --noEmit",
 		"pretty": "prettier --check \"resources/**/*.{ts,tsx,css,scss,json}\"",

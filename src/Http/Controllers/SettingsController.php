@@ -55,7 +55,7 @@ final class SettingsController extends Controller {
 	 * @return WP_REST_Response
 	 */
 	public function show( WP_REST_Request $request ): WP_REST_Response {
-		return $this->respond( $this->settings->all() );
+		return $this->respond( $this->settings->for_rest() );
 	}
 
 	/**
@@ -69,6 +69,6 @@ final class SettingsController extends Controller {
 	public function update( SaveSettingsRequest $request ): WP_REST_Response {
 		$this->settings->update( $request->validated() );
 
-		return $this->respond( $this->settings->all() );
+		return $this->respond( $this->settings->for_rest() );
 	}
 }

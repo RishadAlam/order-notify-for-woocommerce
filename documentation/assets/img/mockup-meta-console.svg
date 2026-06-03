@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Annotated mockup of the Meta for Developers WhatsApp API Setup screen">
+  <defs>
+    <style>
+      .bg{fill:#f5f6f7;} .side{fill:#fff;stroke:#dadde1;} .panel{fill:#fff;stroke:#dadde1;}
+      .t{fill:#1c1e21;} .muted{fill:#65676b;} .navi{fill:#65676b;} .nav-active{fill:#0866ff;font-weight:700;}
+      .field{fill:#f0f2f5;stroke:#ccd0d5;} .mono{font-family:ui-monospace,Menlo,Consolas,monospace;}
+      .copy{fill:#e7f3ff;stroke:#0866ff;} .copyt{fill:#0866ff;font-weight:600;}
+      .meta{fill:#0866ff;} .token{fill:#1c1e21;}
+      .num{fill:#6366f1;} .numt{fill:#fff;font-weight:700;font-size:14px;} .arrow{stroke:#6366f1;stroke-width:2;fill:none;}
+    </style>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6366f1"/></marker>
+  </defs>
+
+  <rect width="980" height="600" class="bg"/>
+
+  <!-- top bar -->
+  <rect x="0" y="0" width="980" height="48" fill="#fff" stroke="#dadde1"/>
+  <circle cx="34" cy="24" r="11" class="meta"/><text x="28" y="29" fill="#fff" font-size="14" font-weight="800">∞</text>
+  <text x="56" y="29" class="t" font-size="15" font-weight="700">Meta for Developers</text>
+  <text x="760" y="29" class="muted" font-size="13">My WhatsApp App ▾</text>
+
+  <!-- side nav -->
+  <rect x="0" y="48" width="220" height="552" class="side"/>
+  <text x="24" y="84" class="muted" font-size="12" font-weight="700">DASHBOARD</text>
+  <text x="24" y="124" class="t" font-size="13.5" font-weight="700">WhatsApp</text>
+  <text x="40" y="150" class="nav-active" font-size="13">API Setup</text>
+  <text x="40" y="176" class="navi" font-size="13">Configuration</text>
+  <text x="40" y="202" class="navi" font-size="13">Templates</text>
+  <text x="24" y="240" class="navi" font-size="13">App settings</text>
+
+  <!-- main panel -->
+  <text x="250" y="86" class="t" font-size="20" font-weight="700">API Setup</text>
+  <rect x="250" y="104" width="700" height="190" rx="8" class="panel"/>
+  <text x="270" y="134" class="t" font-size="15" font-weight="700">Send and receive messages</text>
+
+  <text x="270" y="170" class="muted" font-size="13">From</text>
+  <rect x="270" y="180" width="300" height="32" rx="6" class="field"/>
+  <text x="282" y="201" class="t" font-size="13">Test number  +1 555 0100 ▾</text>
+
+  <text x="600" y="170" class="muted" font-size="13">Phone number ID</text>
+  <rect x="600" y="180" width="330" height="32" rx="6" class="field"/>
+  <text x="612" y="201" class="t mono" font-size="13">123456789012345</text>
+
+  <text x="270" y="246" class="muted" font-size="13">Temporary access token</text>
+  <rect x="270" y="256" width="540" height="32" rx="6" class="field"/>
+  <text x="282" y="277" class="token mono" font-size="12">EAAJ8ZBxk…q1ZD  (valid 24 h — generate a permanent token)</text>
+  <rect x="822" y="256" width="108" height="32" rx="6" class="copy"/>
+  <text x="846" y="277" class="copyt" font-size="13">Copy token</text>
+
+  <!-- note panel -->
+  <rect x="250" y="314" width="700" height="150" rx="8" class="panel"/>
+  <text x="270" y="344" class="t" font-size="14" font-weight="700">Step 1 of getting started</text>
+  <text x="270" y="372" class="muted" font-size="13">1.  Create an app at developers.facebook.com (type: Business).</text>
+  <text x="270" y="396" class="muted" font-size="13">2.  Add the “WhatsApp” product → open “API Setup”.</text>
+  <text x="270" y="420" class="muted" font-size="13">3.  Copy the Phone number ID and an access token.</text>
+  <text x="270" y="444" class="muted" font-size="13">4.  For production, generate a permanent System-User token.</text>
+
+  <!-- callouts -->
+  <circle cx="200" cy="148" r="13" class="num"/><text x="200" y="153" text-anchor="middle" class="numt">1</text>
+  <path class="arrow" d="M187,148 C150,148 120,148 96,150" marker-end="url(#ah)"/>
+  <circle cx="250" cy="148" r="13" class="num"/><text x="250" y="153" text-anchor="middle" class="numt">2</text>
+  <path class="arrow" d="M263,148 C300,148 320,150 296,164" marker-end="url(#ah)"/>
+  <circle cx="612" cy="240" r="13" class="num"/><text x="612" y="245" text-anchor="middle" class="numt">3</text>
+  <path class="arrow" d="M612,251 V176" marker-end="url(#ah)"/>
+  <circle cx="612" cy="306" r="13" class="num"/><text x="612" y="311" text-anchor="middle" class="numt">4</text>
+  <path class="arrow" d="M598,306 C520,300 460,294 400,288" marker-end="url(#ah)"/>
+</svg>

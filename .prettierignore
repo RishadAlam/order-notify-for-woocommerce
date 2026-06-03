@@ -2,6 +2,7 @@ node_modules
 vendor
 public/build
 languages
+documentation
 package-lock.json
 pnpm-lock.yaml
 yarn.lock

@@ -29,7 +29,7 @@ export default {
 		}
 		return commands;
 	},
-	'*.{css,scss}': [ 'prettier --write', 'stylelint --fix' ],
+	'*.{css,scss}': [ 'prettier --write', 'stylelint --fix --allow-empty-input' ],
 	'*.{json,md,yml,yaml}': [ 'prettier --write' ],
 	'*.php': [
 		'vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php',

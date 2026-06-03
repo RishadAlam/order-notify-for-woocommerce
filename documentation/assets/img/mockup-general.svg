@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Annotated mockup of the General settings tab">
+  <defs>
+    <style>
+      .panel{fill:#fff;stroke:#dcdcde;}
+      .wpbg{fill:#f0f0f1;}
+      .t{fill:#1d2327;}
+      .muted{fill:#646970;}
+      .lbl{fill:#1d2327;font-weight:600;}
+      .field{fill:#fff;stroke:#8c8f94;}
+      .btn{fill:#f6f7f7;stroke:#2271b1;}
+      .btn-t{fill:#2271b1;font-weight:600;}
+      .primary{fill:#2271b1;}
+      .tab{fill:#646970;font-weight:600;}
+      .tab-active{fill:#1d2327;font-weight:700;}
+      .ok{fill:#00a32a;font-weight:600;}
+      .mono{font-family:ui-monospace,Menlo,Consolas,monospace;}
+      .cb{fill:#fff;stroke:#8c8f94;}
+      .num{fill:#6366f1;}
+      .numt{fill:#fff;font-weight:700;font-size:14px;}
+      .arrow{stroke:#6366f1;stroke-width:2;fill:none;}
+    </style>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6366f1"/></marker>
+  </defs>
+
+  <rect width="980" height="660" class="wpbg"/>
+
+  <!-- page title -->
+  <text x="72" y="46" class="t" font-size="23" font-weight="700">Order Notify for WooCommerce</text>
+
+  <!-- tab nav -->
+  <line x1="72" y1="86" x2="908" y2="86" stroke="#c3c4c7"/>
+  <rect x="72" y="64" width="118" height="22" fill="#fff" stroke="#c3c4c7"/>
+  <text x="92" y="80" class="tab-active" font-size="14">General</text>
+  <text x="210" y="80" class="tab" font-size="14">Message Templates</text>
+  <text x="360" y="80" class="tab" font-size="14">Logs</text>
+
+  <!-- API configuration panel -->
+  <text x="72" y="124" class="t" font-size="16" font-weight="700">API configuration</text>
+  <rect x="72" y="138" width="836" height="226" rx="4" class="panel"/>
+
+  <!-- Enable notifications -->
+  <text x="96" y="172" class="lbl" font-size="14">Enable notifications</text>
+  <rect x="280" y="160" width="16" height="16" rx="3" class="cb" fill="#2271b1" stroke="#2271b1"/>
+  <path d="M283,168 l3,3 l6,-7" stroke="#fff" stroke-width="2" fill="none"/>
+  <text x="306" y="172" class="muted" font-size="13.5">Send WhatsApp notifications to customers</text>
+
+  <!-- Phone Number ID -->
+  <text x="96" y="212" class="lbl" font-size="14">Phone Number ID</text>
+  <rect x="280" y="198" width="230" height="30" rx="3" class="field"/>
+  <text x="290" y="218" class="mono muted" font-size="13">123456789012345</text>
+  <rect x="524" y="198" width="130" height="30" rx="3" class="btn"/>
+  <text x="540" y="218" class="btn-t" font-size="13">Test connection</text>
+  <text x="668" y="218" class="ok" font-size="13">✓ Connected</text>
+  <text x="280" y="248" class="muted" font-size="12">From Meta Developer Console → WhatsApp → API Setup.</text>
+
+  <!-- Access token -->
+  <text x="96" y="294" class="lbl" font-size="14">Access Token</text>
+  <rect x="280" y="280" width="230" height="30" rx="3" class="field"/>
+  <text x="290" y="300" class="mono muted" font-size="15">••••••••••••••••</text>
+  <rect x="524" y="280" width="70" height="30" rx="3" class="btn"/>
+  <text x="540" y="300" class="btn-t" font-size="13">Show</text>
+  <text x="280" y="330" class="muted" font-size="12">Saved (••••7a3F) — leave blank to keep</text>
+
+  <!-- Admin notifications panel -->
+  <text x="72" y="402" class="t" font-size="16" font-weight="700">Admin notifications</text>
+  <rect x="72" y="416" width="836" height="150" rx="4" class="panel"/>
+
+  <text x="96" y="452" class="lbl" font-size="14">Admin phone number</text>
+  <rect x="280" y="438" width="230" height="30" rx="3" class="field"/>
+  <text x="290" y="458" class="mono muted" font-size="13">8801XXXXXXXXX</text>
+  <rect x="524" y="438" width="150" height="30" rx="3" class="btn"/>
+  <text x="540" y="458" class="btn-t" font-size="13">Send test message</text>
+  <text x="280" y="488" class="muted" font-size="12">International format, digits only (e.g. 8801XXXXXXXXX).</text>
+
+  <text x="96" y="532" class="lbl" font-size="14">Notify admin</text>
+  <rect x="280" y="520" width="16" height="16" rx="3" class="cb"/>
+  <text x="306" y="532" class="muted" font-size="13.5">Send me a WhatsApp message on every new order</text>
+
+  <!-- Save -->
+  <rect x="72" y="590" width="130" height="38" rx="4" class="primary"/>
+  <text x="98" y="614" fill="#fff" font-size="14" font-weight="600">Save changes</text>
+
+  <!-- ===== numbered callouts ===== -->
+  <!-- 1 tabs -->
+  <circle cx="52" cy="75" r="13" class="num"/><text x="52" y="80" text-anchor="middle" class="numt">1</text>
+  <path class="arrow" d="M65,75 H132" marker-end="url(#ah)"/>
+  <!-- 2 enable -->
+  <circle cx="52" cy="168" r="13" class="num"/><text x="52" y="173" text-anchor="middle" class="numt">2</text>
+  <path class="arrow" d="M65,168 H276" marker-end="url(#ah)"/>
+  <!-- 3 phone id -->
+  <circle cx="52" cy="213" r="13" class="num"/><text x="52" y="218" text-anchor="middle" class="numt">3</text>
+  <path class="arrow" d="M65,213 H276" marker-end="url(#ah)"/>
+  <!-- 4 test connection -->
+  <circle cx="700" cy="180" r="13" class="num"/><text x="700" y="185" text-anchor="middle" class="numt">4</text>
+  <path class="arrow" d="M690,188 C660,196 630,196 600,202" marker-end="url(#ah)"/>
+  <!-- 5 access token -->
+  <circle cx="52" cy="295" r="13" class="num"/><text x="52" y="300" text-anchor="middle" class="numt">5</text>
+  <path class="arrow" d="M65,295 H276" marker-end="url(#ah)"/>
+  <!-- 6 admin phone + test -->
+  <circle cx="52" cy="453" r="13" class="num"/><text x="52" y="458" text-anchor="middle" class="numt">6</text>
+  <path class="arrow" d="M65,453 H276" marker-end="url(#ah)"/>
+  <!-- 7 notify admin -->
+  <circle cx="52" cy="528" r="13" class="num"/><text x="52" y="533" text-anchor="middle" class="numt">7</text>
+  <path class="arrow" d="M65,528 H276" marker-end="url(#ah)"/>
+  <!-- 8 save -->
+  <circle cx="230" cy="609" r="13" class="num"/><text x="230" y="614" text-anchor="middle" class="numt">8</text>
+  <path class="arrow" d="M217,609 H206" marker-end="url(#ah)"/>
+</svg>

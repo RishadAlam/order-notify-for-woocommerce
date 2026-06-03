@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build a production-ready plugin archive at dist/order-notify-for-woocommerce.zip.
+# Build a production-ready plugin archive at build/order-notify-for-woocommerce.zip.
 #
 # Steps: build the front-end assets, install production-only Composer
 # dependencies, stage the runtime files (excluding all dev/source/config),
@@ -9,7 +9,7 @@ set -euo pipefail
 
 SLUG="order-notify-for-woocommerce"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DIST="${ROOT}/dist"
+DIST="${ROOT}/build"
 STAGE="${DIST}/${SLUG}"
 
 cd "${ROOT}"
@@ -24,50 +24,33 @@ echo "▶ Staging plugin files"
 rm -rf "${DIST}"
 mkdir -p "${STAGE}"
 
-rsync -a \
-	--exclude='.git' \
-	--exclude='.github' \
-	--exclude='.husky' \
-	--exclude='node_modules' \
-	--exclude='tests' \
-	--exclude='docs' \
-	--exclude='scripts' \
-	--exclude='dist' \
-	--exclude='.wordpress-org' \
-	--exclude='coverage' \
-	--exclude='resources/js' \
-	--exclude='.gitkeep' \
-	--exclude='.editorconfig' \
-	--exclude='.eslintignore' \
-	--exclude='.eslintrc.cjs' \
-	--exclude='.gitattributes' \
-	--exclude='.gitignore' \
-	--exclude='.npmrc' \
-	--exclude='.nvmrc' \
-	--exclude='.prettierignore' \
-	--exclude='.prettierrc.js' \
-	--exclude='.stylelintignore' \
-	--exclude='.stylelintrc.js' \
-	--exclude='.php-cs-fixer.dist.php' \
-	--exclude='.php-cs-fixer.cache' \
-	--exclude='.phpunit.result.cache' \
-	--exclude='.eslintcache' \
-	--exclude='.stylelintcache' \
-	--exclude='*.dist' \
-	--exclude='phpstan-baseline.neon' \
-	--exclude='rector.php' \
-	--exclude='commitlint.config.js' \
-	--exclude='lint-staged.config.mjs' \
-	--exclude='postcss.config.js' \
-	--exclude='tailwind.config.js' \
-	--exclude='vite.config.ts' \
-	--exclude='tsconfig*.json' \
-	--exclude='package.json' \
-	--exclude='package-lock.json' \
-	--exclude='pnpm-lock.yaml' \
-	--exclude='composer.lock' \
-	--exclude='README.md' \
-	"${ROOT}/" "${STAGE}/"
+# Allowlist: only the runtime files/dirs the plugin needs at execution time.
+# Anything not listed here never enters the archive, so new dev/source/config
+# files cannot leak into a release.
+INCLUDE=(
+	"order-notify-for-woocommerce.php"
+	"uninstall.php"
+	"readme.txt"
+	"LICENSE"
+	"src"
+	"config"
+	"routes"
+	"vendor"
+	"public/build"
+	"languages"
+)
+
+for item in "${INCLUDE[@]}"; do
+	if [ ! -e "${ROOT}/${item}" ]; then
+		echo "⚠ skipping missing ${item}"
+		continue
+	fi
+	mkdir -p "${STAGE}/$(dirname "${item}")"
+	rsync -a \
+		--exclude='.gitkeep' \
+		--exclude='*.map' \
+		"${ROOT}/${item}" "${STAGE}/$(dirname "${item}")/"
+done
 
 echo "▶ Restoring development Composer dependencies"
 composer install --no-interaction --quiet

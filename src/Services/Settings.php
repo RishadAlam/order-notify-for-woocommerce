@@ -11,6 +11,8 @@ namespace OrderNotifyForWoocommerce\Services;
 
 defined( 'ABSPATH' ) || exit;
 
+use OrderNotifyForWoocommerce\Support\Crypto;
+
 /**
  * Reads and writes the plugin's options.
  *
@@ -18,6 +20,11 @@ defined( 'ABSPATH' ) || exit;
  * the single source of truth for credential and behaviour storage. Credentials
  * are stored on the site (options table) and never transmitted anywhere except
  * to the Meta WhatsApp Cloud API when a message is sent.
+ *
+ * The access token is encrypted at rest (see {@see Crypto}) and stored with
+ * autoload disabled so it is not loaded into memory on every request. It is
+ * never returned to the browser; the REST layer exposes only a masked hint via
+ * {@see Settings::for_rest()}.
  *
  * @since 1.0.0
  */
@@ -71,7 +78,7 @@ final class Settings {
 	 * @return string
 	 */
 	public function access_token(): string {
-		return (string) get_option( self::OPTION_ACCESS_TOKEN, '' );
+		return Crypto::decrypt( (string) get_option( self::OPTION_ACCESS_TOKEN, '' ) );
 	}
 
 	/**
@@ -97,20 +104,45 @@ final class Settings {
 	}
 
 	/**
-	 * Return the full settings payload for the REST layer.
+	 * A masked hint for the stored access token (last four characters).
+	 *
+	 * Returns the empty string when no token is stored. The full token is never
+	 * exposed outside the server.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string
+	 */
+	public function access_token_hint(): string {
+		$token = $this->access_token();
+
+		if ( '' === $token ) {
+			return '';
+		}
+
+		return '••••' . substr( $token, -4 );
+	}
+
+	/**
+	 * Return the settings payload for the REST layer.
+	 *
+	 * The raw access token is deliberately omitted; callers receive only a
+	 * boolean presence flag and a masked hint so the secret never round-trips
+	 * to the browser.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @return array<string, mixed>
 	 */
-	public function all(): array {
+	public function for_rest(): array {
 		return array(
-			'enabled'        => $this->is_enabled(),
-			'phoneNumberId'  => $this->phone_number_id(),
-			'accessToken'    => $this->access_token(),
-			'adminPhone'     => $this->admin_phone(),
-			'notifyAdmin'    => $this->notify_admin(),
-			'hasCredentials' => $this->has_credentials(),
+			'enabled'         => $this->is_enabled(),
+			'phoneNumberId'   => $this->phone_number_id(),
+			'adminPhone'      => $this->admin_phone(),
+			'notifyAdmin'     => $this->notify_admin(),
+			'hasAccessToken'  => '' !== $this->access_token(),
+			'accessTokenHint' => $this->access_token_hint(),
+			'hasCredentials'  => $this->has_credentials(),
 		);
 	}
 
@@ -137,8 +169,15 @@ final class Settings {
 			update_option( self::OPTION_PHONE_NUMBER_ID, sanitize_text_field( (string) $values['phoneNumberId'] ) );
 		}
 
+		// Only overwrite the token when a non-empty value is supplied, so the
+		// browser can save other fields without re-sending the secret. The
+		// value is encrypted at rest and kept out of the autoload cache.
 		if ( array_key_exists( 'accessToken', $values ) ) {
-			update_option( self::OPTION_ACCESS_TOKEN, sanitize_text_field( (string) $values['accessToken'] ) );
+			$token = sanitize_text_field( (string) $values['accessToken'] );
+
+			if ( '' !== $token ) {
+				update_option( self::OPTION_ACCESS_TOKEN, Crypto::encrypt( $token ), false );
+			}
 		}
 
 		if ( array_key_exists( 'adminPhone', $values ) ) {

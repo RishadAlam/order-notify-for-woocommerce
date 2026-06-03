@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Annotated mockup of the Message Templates tab">
+  <defs>
+    <style>
+      .wpbg{fill:#f0f0f1;} .t{fill:#1d2327;} .muted{fill:#646970;}
+      .tab{fill:#646970;font-weight:600;} .tab-active{fill:#1d2327;font-weight:700;}
+      .ta{fill:#fff;stroke:#8c8f94;} .ta-dis{fill:#f0f0f1;stroke:#dcdcde;}
+      .mono{font-family:ui-monospace,Menlo,Consolas,monospace;}
+      .chip{fill:#f6f7f7;stroke:#dcdcde;} .chipt{fill:#0a6b5e;font-weight:600;}
+      .notice{fill:#f0f6fc;stroke:#72aee6;}
+      .primary{fill:#2271b1;}
+      .badge{fill:#f3e8ff;stroke:#d8b4fe;} .badget{fill:#9333ea;font-weight:700;}
+      .num{fill:#6366f1;} .numt{fill:#fff;font-weight:700;font-size:14px;} .arrow{stroke:#6366f1;stroke-width:2;fill:none;}
+    </style>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6366f1"/></marker>
+  </defs>
+
+  <rect width="980" height="700" class="wpbg"/>
+  <text x="72" y="46" class="t" font-size="23" font-weight="700">Order Notify for WooCommerce</text>
+
+  <!-- tabs -->
+  <line x1="72" y1="86" x2="908" y2="86" stroke="#c3c4c7"/>
+  <text x="92" y="80" class="tab" font-size="14">General</text>
+  <rect x="196" y="64" width="158" height="22" fill="#fff" stroke="#c3c4c7"/>
+  <text x="210" y="80" class="tab-active" font-size="14">Message Templates</text>
+  <text x="378" y="80" class="tab" font-size="14">Logs</text>
+
+  <!-- placeholder notice -->
+  <rect x="72" y="104" width="836" height="58" rx="3" class="notice"/>
+  <rect x="72" y="104" width="4" height="58" fill="#72aee6"/>
+  <text x="90" y="128" class="t" font-size="13">Available placeholders:</text>
+  <g font-size="12">
+    <rect x="90" y="138" width="78" height="18" rx="4" class="chip"/><text x="98" y="151" class="chipt mono">{order_id}</text>
+    <rect x="176" y="138" width="116" height="18" rx="4" class="chip"/><text x="184" y="151" class="chipt mono">{customer_name}</text>
+    <rect x="300" y="138" width="92" height="18" rx="4" class="chip"/><text x="308" y="151" class="chipt mono">{order_total}</text>
+    <rect x="400" y="138" width="96" height="18" rx="4" class="chip"/><text x="408" y="151" class="chipt mono">{order_items}</text>
+    <rect x="504" y="138" width="84" height="18" rx="4" class="chip"/><text x="512" y="151" class="chipt mono">{order_url}</text>
+    <rect x="596" y="138" width="80" height="18" rx="4" class="chip"/><text x="604" y="151" class="chipt mono">{site_name}</text>
+  </g>
+
+  <!-- New order -->
+  <text x="72" y="194" class="t" font-size="14" font-weight="700">New order</text>
+  <rect x="72" y="204" width="836" height="86" rx="3" class="ta"/>
+  <text x="86" y="226" class="muted mono" font-size="12.5">Hi {customer_name},</text>
+  <text x="86" y="246" class="muted mono" font-size="12.5">We've received your order #{order_id}.</text>
+  <text x="86" y="266" class="muted mono" font-size="12.5">Items: {order_items}  Total: {order_total}</text>
+  <text x="86" y="284" class="muted mono" font-size="12.5">Thank you for shopping with {site_name}!</text>
+
+  <!-- Payment confirmed -->
+  <text x="72" y="324" class="t" font-size="14" font-weight="700">Payment confirmed</text>
+  <rect x="72" y="334" width="836" height="74" rx="3" class="ta"/>
+  <text x="86" y="356" class="muted mono" font-size="12.5">Hi {customer_name},</text>
+  <text x="86" y="376" class="muted mono" font-size="12.5">Payment is confirmed for order #{order_id}.</text>
+  <text x="86" y="396" class="muted mono" font-size="12.5">We're now preparing your order.</text>
+
+  <!-- Premium locked -->
+  <text x="72" y="446" class="t" font-size="14" font-weight="700">Order processing</text>
+  <rect x="200" y="434" width="168" height="18" rx="9" class="badge"/>
+  <text x="214" y="447" class="badget" font-size="11">Premium — coming soon</text>
+  <rect x="72" y="456" width="836" height="64" rx="3" class="ta-dis"/>
+  <text x="86" y="478" class="muted mono" font-size="12.5" opacity="0.55">Hi {customer_name},</text>
+  <text x="86" y="498" class="muted mono" font-size="12.5" opacity="0.55">Order #{order_id} is now being processed.</text>
+  <!-- lock icon -->
+  <g transform="translate(872,474)" opacity="0.6"><rect x="0" y="6" width="16" height="12" rx="2" fill="#9333ea"/><path d="M3,6 V3 a5,5 0 0 1 10,0 V6" fill="none" stroke="#9333ea" stroke-width="2"/></g>
+
+  <text x="72" y="552" class="muted" font-size="12">…Order shipped, completed, cancelled, refunded (Premium)</text>
+
+  <!-- save -->
+  <rect x="72" y="586" width="130" height="38" rx="4" class="primary"/>
+  <text x="98" y="610" fill="#fff" font-size="14" font-weight="600">Save changes</text>
+
+  <!-- callouts -->
+  <circle cx="52" cy="133" r="13" class="num"/><text x="52" y="138" text-anchor="middle" class="numt">1</text>
+  <path class="arrow" d="M62,128 C70,124 70,120 76,118" marker-end="url(#ah)"/>
+  <circle cx="52" cy="245" r="13" class="num"/><text x="52" y="250" text-anchor="middle" class="numt">2</text>
+  <path class="arrow" d="M65,245 H76" marker-end="url(#ah)"/>
+  <circle cx="52" cy="487" r="13" class="num"/><text x="52" y="492" text-anchor="middle" class="numt">3</text>
+  <path class="arrow" d="M65,487 H76" marker-end="url(#ah)"/>
+  <circle cx="230" cy="605" r="13" class="num"/><text x="230" y="610" text-anchor="middle" class="numt">4</text>
+  <path class="arrow" d="M217,605 H206" marker-end="url(#ah)"/>
+</svg>

@@ -5,10 +5,15 @@
 export interface Settings {
 	enabled: boolean;
 	phoneNumberId: string;
-	accessToken: string;
 	adminPhone: string;
 	notifyAdmin: boolean;
 	hasCredentials: boolean;
+	/** Whether an access token is stored. The token itself is never returned. */
+	hasAccessToken: boolean;
+	/** Masked hint for the stored token, e.g. "••••1234" (empty when unset). */
+	accessTokenHint: string;
+	/** Write-only: send a new token to update it. Never present in responses. */
+	accessToken?: string;
 }
 
 export interface TemplateItem {

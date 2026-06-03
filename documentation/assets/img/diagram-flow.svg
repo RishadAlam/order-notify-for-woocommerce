@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Diagram: how Order Notify sends a WhatsApp message">
+  <defs>
+    <style>
+      .bx{rx:12;} .t{fill:#0f172a;font-weight:700;} .s{fill:#475569;}
+      .wc{fill:#f3e8ff;stroke:#a855f7;} .wct{fill:#7e22ce;}
+      .plug{fill:#cffafe;stroke:#0891b2;} .plugt{fill:#0e7490;}
+      .meta{fill:#dbeafe;stroke:#2563eb;} .metat{fill:#1d4ed8;}
+      .wa{fill:#dcfce7;stroke:#16a34a;} .wat{fill:#15803d;}
+      .log{fill:#fef3c7;stroke:#d97706;} .logt{fill:#b45309;}
+      .flow{stroke:#94a3b8;stroke-width:2.5;fill:none;}
+    </style>
+    <marker id="fa" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="980" height="440" fill="transparent"/>
+
+  <!-- 1 customer -->
+  <circle cx="70" cy="120" r="34" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="70" y="116" text-anchor="middle" font-size="24">🛒</text>
+  <text x="70" y="178" text-anchor="middle" class="t" font-size="13">Customer</text>
+  <text x="70" y="195" text-anchor="middle" class="s" font-size="11">places order / pays</text>
+
+  <!-- 2 woocommerce event -->
+  <rect x="150" y="86" width="180" height="70" rx="12" class="wc"/>
+  <text x="240" y="112" text-anchor="middle" class="wct" font-size="13" font-weight="700">WooCommerce event</text>
+  <text x="240" y="132" text-anchor="middle" class="wct" font-size="10.5" font-family="ui-monospace,monospace">checkout_order_created</text>
+  <text x="240" y="146" text-anchor="middle" class="wct" font-size="10.5" font-family="ui-monospace,monospace">payment_complete</text>
+
+  <!-- 3 plugin checks -->
+  <rect x="360" y="86" width="180" height="70" rx="12" class="plug"/>
+  <text x="450" y="110" text-anchor="middle" class="plugt" font-size="13" font-weight="700">Order Notify</text>
+  <text x="450" y="129" text-anchor="middle" class="plugt" font-size="11">Enabled? Has phone?</text>
+  <text x="450" y="145" text-anchor="middle" class="plugt" font-size="11">Build message ← template</text>
+
+  <!-- 4 meta api -->
+  <rect x="570" y="86" width="180" height="70" rx="12" class="meta"/>
+  <text x="660" y="112" text-anchor="middle" class="metat" font-size="13" font-weight="700">Meta Cloud API</text>
+  <text x="660" y="131" text-anchor="middle" class="metat" font-size="10.5" font-family="ui-monospace,monospace">graph.facebook.com</text>
+  <text x="660" y="146" text-anchor="middle" class="metat" font-size="10.5">Bearer token · HTTPS</text>
+
+  <!-- 5 customer whatsapp -->
+  <rect x="790" y="86" width="150" height="70" rx="12" class="wa"/>
+  <text x="865" y="116" text-anchor="middle" class="wat" font-size="20">💬</text>
+  <text x="865" y="140" text-anchor="middle" class="wat" font-size="12" font-weight="700">Customer WhatsApp</text>
+
+  <!-- arrows main row -->
+  <path class="flow" d="M106,120 H148" marker-end="url(#fa)"/>
+  <path class="flow" d="M330,120 H358" marker-end="url(#fa)"/>
+  <path class="flow" d="M540,120 H568" marker-end="url(#fa)"/>
+  <path class="flow" d="M750,120 H788" marker-end="url(#fa)"/>
+
+  <!-- branch: log -->
+  <rect x="360" y="250" width="180" height="60" rx="12" class="log"/>
+  <text x="450" y="276" text-anchor="middle" class="logt" font-size="13" font-weight="700">Delivery log</text>
+  <text x="450" y="295" text-anchor="middle" class="logt" font-size="11">sent / failed recorded</text>
+  <path class="flow" d="M450,156 V248" marker-end="url(#fa)"/>
+  <text x="462" y="205" class="s" font-size="11">every attempt</text>
+
+  <!-- branch: admin -->
+  <rect x="610" y="250" width="200" height="60" rx="12" class="wa"/>
+  <text x="710" y="276" text-anchor="middle" class="wat" font-size="13" font-weight="700">Admin WhatsApp (optional)</text>
+  <text x="710" y="295" text-anchor="middle" class="wat" font-size="11">on new order, if enabled</text>
+  <path class="flow" d="M500,156 C520,210 600,230 660,248" marker-end="url(#fa)"/>
+
+  <!-- footnote -->
+  <text x="70" y="360" class="s" font-size="12">Nothing is sent until you enter your own Meta credentials and switch the plugin on.</text>
+  <text x="70" y="382" class="s" font-size="12">No order data ever reaches the plugin author — only your store and Meta.</text>
+</svg>

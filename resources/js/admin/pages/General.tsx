@@ -29,7 +29,9 @@ export const General = () => {
 
 		setEnabled(data.enabled);
 		setPhoneNumberId(data.phoneNumberId);
-		setAccessToken(data.accessToken);
+		// The token is never returned by the API; leave the field empty and
+		// only send a value when the user types a new one.
+		setAccessToken('');
 		setAdminPhone(data.adminPhone);
 		setNotifyAdmin(data.notifyAdmin);
 	}, [data]);
@@ -43,9 +45,11 @@ export const General = () => {
 		save.mutate({
 			enabled,
 			phoneNumberId,
-			accessToken,
 			adminPhone,
 			notifyAdmin,
+			// Only send the token when the user entered one; an empty field
+			// leaves the stored token untouched.
+			...(accessToken !== '' ? { accessToken } : {}),
 		});
 	};
 
@@ -137,6 +141,12 @@ export const General = () => {
 								type={showToken ? 'text' : 'password'}
 								className="regular-text"
 								value={accessToken}
+								placeholder={
+									data?.hasAccessToken
+										? `Saved (${data.accessTokenHint}) — leave blank to keep`
+										: ''
+								}
+								autoComplete="off"
 								onChange={(event) =>
 									setAccessToken(event.target.value)
 								}

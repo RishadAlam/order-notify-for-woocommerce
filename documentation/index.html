@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order Notify for WooCommerce — User Guide</title>
+<meta name="description" content="Beginner-friendly guide to Order Notify for WooCommerce: send automatic WhatsApp order notifications via the Meta WhatsApp Business Cloud API. Setup, templates, logs, troubleshooting." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2325d366'/%3E%3Cpath d='M16 6a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1016 6z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/docs.css" />
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+	<button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+	</button>
+	<a class="topbar__brand" href="#top">
+		<span class="topbar__logo" aria-hidden="true">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0112 4z"/></svg>
+		</span>
+		<span class="topbar__title">Order Notify for WooCommerce<small>User guide · v1.0.0</small></span>
+	</a>
+	<div class="topbar__spacer"></div>
+	<label class="topbar__search" aria-label="Search the guide">
+		<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+		<input type="search" id="search" placeholder="Search this guide…" autocomplete="off" />
+	</label>
+	<button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+		<svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+	</button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell" id="top">
+	<!-- ================= SIDEBAR ================= -->
+	<nav class="sidebar" id="sidebar" aria-label="Documentation">
+		<div class="sidebar__progress" aria-hidden="true"><i id="readProgress"></i></div>
+
+		<div class="sidebar__group">
+			<p class="sidebar__label">Getting started</p>
+			<a class="sidebar__link" href="#overview"><span class="ico">📦</span> What is this plugin?</a>
+			<a class="sidebar__link" href="#how-it-works"><span class="ico">⚙️</span> How it works</a>
+			<a class="sidebar__link" href="#requirements"><span class="ico">✅</span> Requirements</a>
+			<a class="sidebar__link" href="#install"><span class="ico">⬇️</span> Installation</a>
+			<a class="sidebar__link" href="#credentials"><span class="ico">🔑</span> Get Meta credentials</a>
+		</div>
+
+		<div class="sidebar__group">
+			<p class="sidebar__label">Using the plugin</p>
+			<a class="sidebar__link" href="#connect"><span class="ico">🔌</span> Connect &amp; test</a>
+			<a class="sidebar__link" href="#templates"><span class="ico">✍️</span> Message templates</a>
+			<a class="sidebar__link" href="#admin-alerts"><span class="ico">🔔</span> Admin alerts</a>
+			<a class="sidebar__link" href="#logs"><span class="ico">📜</span> Delivery logs</a>
+			<a class="sidebar__link" href="#tutorials"><span class="ico">🎬</span> Video tutorials</a>
+		</div>
+
+		<div class="sidebar__group">
+			<p class="sidebar__label">Reference</p>
+			<a class="sidebar__link" href="#triggers"><span class="ico">⚡</span> When messages send</a>
+			<a class="sidebar__link" href="#troubleshooting"><span class="ico">🛠️</span> Troubleshooting</a>
+			<a class="sidebar__link" href="#faq"><span class="ico">❓</span> FAQ</a>
+			<a class="sidebar__link" href="#free-pro"><span class="ico">⭐</span> Free vs Premium</a>
+			<a class="sidebar__link" href="#privacy"><span class="ico">🔒</span> Privacy &amp; security</a>
+			<a class="sidebar__link" href="#developers"><span class="ico">{ }</span> For developers</a>
+		</div>
+	</nav>
+
+	<!-- ================= MAIN ================= -->
+	<main class="main">
+
+		<!-- HERO -->
+		<section class="hero" id="hero">
+			<div class="container">
+				<span class="hero__badge">💬 WhatsApp order notifications for WooCommerce</span>
+				<h1>Order Notify for WooCommerce</h1>
+				<p class="lead">Automatically message your customers on WhatsApp the moment they place an order or pay — straight from your WooCommerce store, using your own free Meta WhatsApp Business account.</p>
+				<div class="hero__cta">
+					<a class="btn btn-primary" href="#install">🚀 Start in 5 steps</a>
+					<a class="btn btn-ghost" href="#tutorials">🎬 Watch the walkthrough</a>
+				</div>
+				<div class="hero__stats">
+					<div class="hero__stat"><strong>~5 min</strong><span>to first message</span></div>
+					<div class="hero__stat"><strong>1,000</strong><span>free conversations / month</span></div>
+					<div class="hero__stat"><strong>0</strong><span>third-party messaging fees</span></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- OVERVIEW -->
+		<section class="doc-section" id="overview">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">📦</span> What is this plugin?</h2>
+				<p class="lead">Order Notify for WooCommerce connects your store to the <strong>Meta (Facebook) WhatsApp Business Cloud API</strong> and sends real-time order updates to your customers' WhatsApp — no SMS gateway, no third-party fees.</p>
+
+				<p>Every time a customer places an order or completes payment, the plugin builds a friendly WhatsApp message from a template you control and delivers it through your own Meta account. It also keeps a log of every message and can ping <em>you</em> on WhatsApp whenever a new order arrives.</p>
+
+				<div class="cards">
+					<div class="card"><div class="card__ico">⚡</div><h4>Automatic</h4><p>Fires on <strong>New order</strong> and <strong>Payment confirmed</strong> — no manual sending.</p></div>
+					<div class="card"><div class="card__ico">✍️</div><h4>Your words</h4><p>Editable templates with placeholders like <span class="chip">{customer_name}</span> and <span class="chip">{order_total}</span>.</p></div>
+					<div class="card"><div class="card__ico">🔔</div><h4>Admin alerts</h4><p>Get a WhatsApp ping on every new order, to any number you choose.</p></div>
+					<div class="card"><div class="card__ico">📜</div><h4>Delivery log</h4><p>See exactly what was sent, to whom, and whether it succeeded.</p></div>
+				</div>
+
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">💡</span><p><strong>Who is this for?</strong> Any WooCommerce store owner who wants instant, personal order updates on the channel customers actually read. No coding needed — everything is done from one settings screen.</p></div>
+			</div>
+		</section>
+
+		<!-- HOW IT WORKS -->
+		<section class="doc-section" id="how-it-works">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">⚙️</span> How it works</h2>
+				<p class="lead">The whole journey, from checkout to your customer's phone, happens in under a second.</p>
+
+				<figure class="shot">
+					<div class="shot__bar"><div class="shot__dots"><i></i><i></i><i></i></div><span class="shot__tag">Diagram</span></div>
+					<div class="shot__img"><img src="assets/img/diagram-flow.svg" alt="Flow: customer places an order, WooCommerce fires an event, the plugin checks it is enabled and builds the message, Meta's Cloud API delivers it to the customer's WhatsApp, and every attempt is logged." loading="lazy" /></div>
+					<figcaption><b>The send pipeline.</b> Your store talks directly to Meta. The plugin author never sees any order data.</figcaption>
+				</figure>
+
+				<ol class="steps">
+					<li><h4>A customer acts</h4><p>They place an order at checkout, or their payment is confirmed.</p></li>
+					<li><h4>WooCommerce fires an event</h4><p>The plugin listens for the <span class="chip">woocommerce_checkout_order_created</span> and <span class="chip">woocommerce_payment_complete</span> hooks.</p></li>
+					<li><h4>The plugin checks &amp; composes</h4><p>Is the plugin enabled? Does the order have a billing phone number? If yes, it fills your template with real order details.</p></li>
+					<li><h4>Meta delivers the message</h4><p>The message is sent over a secure HTTPS request to <span class="chip">graph.facebook.com</span> using your access token.</p></li>
+					<li><h4>The result is logged</h4><p>Success or failure, the attempt is recorded in the Logs tab — and you can optionally get a copy.</p></li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- REQUIREMENTS -->
+		<section class="doc-section" id="requirements">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">✅</span> Requirements</h2>
+				<p class="lead">A quick checklist before you begin.</p>
+				<div class="table-wrap">
+					<table class="doc-table">
+						<thead><tr><th>You need</th><th>Minimum</th><th>Notes</th></tr></thead>
+						<tbody>
+							<tr><td>WordPress</td><td>6.6 or newer</td><td>Standard self-hosted WordPress.</td></tr>
+							<tr><td>PHP</td><td>7.4 or newer</td><td>Most hosts already run this.</td></tr>
+							<tr><td>WooCommerce</td><td>7.0 or newer, active</td><td>The plugin requires WooCommerce to be installed and switched on.</td></tr>
+							<tr><td>Meta WhatsApp account</td><td>Free</td><td>A WhatsApp Business app on <a href="https://developers.facebook.com/" rel="noopener" target="_blank">developers.facebook.com</a>.</td></tr>
+							<tr><td>Customer phone numbers</td><td>At checkout</td><td>Messages only send when the order has a billing phone number.</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="callout callout-success"><span class="c-ico" aria-hidden="true">🟢</span><p><strong>Good news:</strong> Meta's WhatsApp Cloud API is free for the first <strong>1,000 conversations per month</strong>, and the plugin is fully compatible with WooCommerce <strong>HPOS</strong> (High-Performance Order Storage).</p></div>
+			</div>
+		</section>
+
+		<!-- INSTALL -->
+		<section class="doc-section" id="install">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">⬇️</span> Installation</h2>
+				<p class="lead">Install the plugin like any other WordPress plugin.</p>
+				<ol class="steps">
+					<li><h4>Upload the plugin</h4><p>Go to <strong>Plugins → Add New → Upload Plugin</strong> and choose the <span class="chip">order-notify-for-woocommerce.zip</span> file. (Or copy the folder into <span class="chip">/wp-content/plugins/</span>.)</p></li>
+					<li><h4>Activate it</h4><p>Click <strong>Activate</strong> on the Plugins screen. Make sure WooCommerce is already active first.</p></li>
+					<li><h4>Open the settings</h4><p>Find the plugin under <strong>WooCommerce → Order Notify</strong> in your admin menu, or click the <strong>Settings</strong> link beside the plugin on the Plugins page.</p></li>
+				</ol>
+				<div class="callout callout-warning"><span class="c-ico" aria-hidden="true">⚠️</span><p>If you see a notice asking you to run <code>composer install</code>, you are using a development copy. The release ZIP already includes everything — just install that.</p></div>
+			</div>
+		</section>
+
+		<!-- CREDENTIALS -->
+		<section class="doc-section" id="credentials">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🔑</span> Get your Meta credentials</h2>
+				<p class="lead">The plugin needs two values from Meta: a <strong>Phone Number ID</strong> and an <strong>Access Token</strong>. Here's where to find them.</p>
+
+				<figure class="shot">
+					<div class="shot__bar"><div class="shot__dots"><i></i><i></i><i></i></div><span class="shot__tag">Annotated</span><span class="shot__zoom">🔍 click to zoom</span></div>
+					<div class="shot__img"><img src="assets/img/mockup-meta-console.svg" alt="Meta for Developers WhatsApp API Setup screen, with the Phone number ID and Temporary access token fields highlighted." loading="lazy" /></div>
+					<figcaption><b>Meta for Developers → WhatsApp → API Setup.</b> This is where both values live.</figcaption>
+				</figure>
+				<ul class="legend">
+					<li><span class="num">1</span> Open your app, then choose <strong>WhatsApp → API Setup</strong> in the left menu.</li>
+					<li><span class="num">2</span> The <strong>Send and receive messages</strong> panel — your test number, IDs and token all live here.</li>
+					<li><span class="num">3</span> Copy the <strong>Phone Number ID</strong> (a long number, not your phone number) and paste it into the plugin's General tab.</li>
+					<li><span class="num">4</span> Copy the <strong>access token</strong>. The temporary one lasts 24 hours; generate a permanent token for live stores.</li>
+				</ul>
+
+				<ol class="steps">
+					<li><h4>Create a Meta app</h4><p>Sign in at <a href="https://developers.facebook.com/" rel="noopener" target="_blank">developers.facebook.com</a>, click <strong>Create App</strong>, and pick the <strong>Business</strong> type.</p></li>
+					<li><h4>Add the WhatsApp product</h4><p>On the app dashboard, add <strong>WhatsApp</strong>, then open <strong>API Setup</strong>.</p></li>
+					<li><h4>Verify a sender phone number</h4><p>On the API Setup page, add a phone number and verify it by SMS or voice call. It must show <strong>Verified</strong> before it can send — an unverified number fails even with correct credentials. Once verified, Meta assigns it a <strong>Phone Number ID</strong> (a long number, different from the phone number itself).</p></li>
+					<li><h4>Copy the Phone Number ID</h4><p>It's a long number on the API Setup page (not your phone number itself).</p></li>
+					<li><h4>Copy an Access Token</h4><p>Use the temporary token to test. For production, create a permanent <strong>System User</strong> token so messages keep sending after 24 hours.</p></li>
+				</ol>
+
+				<div class="callout callout-tip"><span class="c-ico" aria-hidden="true">💡</span><p><strong>Tip:</strong> The temporary token expires every 24 hours — perfect for a first test, but swap in a permanent token before you go live, or messages will silently stop.</p></div>
+			</div>
+		</section>
+
+		<!-- CONNECT -->
+		<section class="doc-section" id="connect">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🔌</span> Connect &amp; test</h2>
+				<p class="lead">Open <strong>WooCommerce → Order Notify → General</strong> and fill in your details.</p>
+
+				<figure class="shot">
+					<div class="shot__bar"><div class="shot__dots"><i></i><i></i><i></i></div><span class="shot__tag">Annotated</span><span class="shot__zoom">🔍 click to zoom</span></div>
+					<div class="shot__img"><img src="assets/img/mockup-general.svg" alt="General settings tab showing the enable toggle, Phone Number ID with a Test connection button, the Access Token field, the admin phone with a Send test message button, the Notify admin toggle, and the Save changes button." loading="lazy" /></div>
+					<figcaption><b>The General tab.</b> Everything you need to go live is on this one screen.</figcaption>
+				</figure>
+				<ul class="legend">
+					<li><span class="num">1</span> <strong>Tabs</strong> — switch between General, Message Templates and Logs.</li>
+					<li><span class="num">2</span> <strong>Enable notifications</strong> — the master switch. Leave it off until you've tested.</li>
+					<li><span class="num">3</span> <strong>Phone Number ID</strong> — paste the value from Meta.</li>
+					<li><span class="num">4</span> <strong>Test connection</strong> — checks your credentials and shows <em>Connected</em> or the error.</li>
+					<li><span class="num">5</span> <strong>Access Token</strong> — paste your token. Use <em>Show</em> to reveal it.</li>
+					<li><span class="num">6</span> <strong>Admin phone</strong> &amp; <strong>Send test message</strong> — send yourself a real test.</li>
+					<li><span class="num">7</span> <strong>Notify admin</strong> — get a WhatsApp on every new order.</li>
+					<li><span class="num">8</span> <strong>Save changes</strong> — don't forget this!</li>
+				</ul>
+
+				<ol class="steps">
+					<li><h4>Paste your Phone Number ID and Access Token</h4><p>Both come from Meta's API Setup page (see the previous section).</p></li>
+					<li><h4>Click "Test connection"</h4><p>You should see a green <strong>✓ Connected</strong>. If not, the exact error from Meta is shown so you can fix it.</p></li>
+					<li><h4>Send yourself a test message</h4><p>Enter your own number in <strong>Admin phone number</strong> (international format, digits only — e.g. <span class="chip">8801XXXXXXXXX</span>) and click <strong>Send test message</strong>.</p></li>
+					<li><h4>Turn on "Enable notifications" and Save</h4><p>Once your test arrives, flip the master switch and click <strong>Save changes</strong>. You're live.</p></li>
+				</ol>
+
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">🔒</span><p><strong>About your token:</strong> after saving, the Access Token field shows a masked hint like <span class="chip">Saved (••••7a3F) — leave blank to keep</span>. Your real token is encrypted on your server and never shown again. Leave the field blank to keep the saved token; type a new one only to replace it.</p></div>
+			</div>
+		</section>
+
+		<!-- TEMPLATES -->
+		<section class="doc-section" id="templates">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">✍️</span> Message templates</h2>
+				<p class="lead">Open the <strong>Message Templates</strong> tab to customise exactly what your customers receive.</p>
+
+				<figure class="shot">
+					<div class="shot__bar"><div class="shot__dots"><i></i><i></i><i></i></div><span class="shot__tag">Annotated</span><span class="shot__zoom">🔍 click to zoom</span></div>
+					<div class="shot__img"><img src="assets/img/mockup-templates.svg" alt="Message Templates tab showing the placeholder reference banner, editable New order and Payment confirmed templates, and a locked premium template with a 'Premium — coming soon' badge." loading="lazy" /></div>
+					<figcaption><b>The Message Templates tab.</b> Edit the free triggers; premium triggers are previewed but locked.</figcaption>
+				</figure>
+				<ul class="legend">
+					<li><span class="num">1</span> <strong>Placeholder reference</strong> — the tokens you can drop into any message.</li>
+					<li><span class="num">2</span> <strong>Editable template</strong> — free triggers (New order, Payment confirmed).</li>
+					<li><span class="num">3</span> <strong>Premium (locked)</strong> — shown for preview, marked <em>Premium — coming soon</em>.</li>
+					<li><span class="num">4</span> <strong>Save changes</strong> — stores your edited templates.</li>
+				</ul>
+
+				<h3>Available placeholders</h3>
+				<p>Type any of these tokens and the plugin swaps in real order data when the message is sent:</p>
+				<div class="table-wrap">
+					<table class="doc-table">
+						<thead><tr><th>Placeholder</th><th>Becomes…</th><th>Example</th></tr></thead>
+						<tbody>
+							<tr><td><span class="chip">{order_id}</span></td><td>The order number</td><td>1042</td></tr>
+							<tr><td><span class="chip">{customer_name}</span></td><td>Customer's full name (falls back to "there")</td><td>John Smith</td></tr>
+							<tr><td><span class="chip">{order_total}</span></td><td>Formatted order total</td><td>$59.00</td></tr>
+							<tr><td><span class="chip">{order_items}</span></td><td>Comma-separated items &amp; quantities</td><td>T-Shirt x2, Mug x1</td></tr>
+							<tr><td><span class="chip">{order_url}</span></td><td>Link for the customer to view the order</td><td>https://shop.example/order/…</td></tr>
+							<tr><td><span class="chip">{site_name}</span></td><td>Your store name</td><td>Acme Store</td></tr>
+						</tbody>
+					</table>
+				</div>
+
+				<h3>The default "New order" message</h3>
+				<div class="code-block" data-lang="template"><pre><code>Hi {customer_name},
+
+We've received your order #{order_id}.
+
+Items: {order_items}
+Total: {order_total}
+
+Thank you for shopping with {site_name}!</code></pre></div>
+
+				<h3>The default "Payment confirmed" message</h3>
+				<div class="code-block" data-lang="template"><pre><code>Hi {customer_name},
+
+Payment is confirmed for order #{order_id}.
+Amount: {order_total}
+
+We're now preparing your order.</code></pre></div>
+
+				<div class="callout callout-tip"><span class="c-ico" aria-hidden="true">💡</span><p><strong>Writing tips:</strong> keep it short and warm, lead with the customer's name, and always say which order it's about. Leave a template empty to skip sending for that trigger.</p></div>
+			</div>
+		</section>
+
+		<!-- ADMIN ALERTS -->
+		<section class="doc-section" id="admin-alerts">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🔔</span> Admin alerts</h2>
+				<p class="lead">Want a WhatsApp ping whenever a new order lands? Turn on admin alerts in the <strong>General</strong> tab.</p>
+				<ol class="steps">
+					<li><h4>Enter the admin phone number</h4><p>Use international format, digits only — e.g. <span class="chip">8801XXXXXXXXX</span>.</p></li>
+					<li><h4>Tick "Notify admin"</h4><p>This sends you a short summary message on every <strong>new order</strong>.</p></li>
+					<li><h4>Save changes</h4><p>Your alert looks like: <em>"New order #1042 received — total $59.00."</em></p></li>
+				</ol>
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">ℹ️</span><p>Admin alerts fire only on <strong>new orders</strong> (not on every status). In the free version you can set <strong>one</strong> admin number; multiple numbers are planned for Premium.</p></div>
+			</div>
+		</section>
+
+		<!-- LOGS -->
+		<section class="doc-section" id="logs">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">📜</span> Delivery logs</h2>
+				<p class="lead">The <strong>Logs</strong> tab shows the most recent send attempts so you always know what went out.</p>
+
+				<figure class="shot">
+					<div class="shot__bar"><div class="shot__dots"><i></i><i></i><i></i></div><span class="shot__tag">Annotated</span><span class="shot__zoom">🔍 click to zoom</span></div>
+					<div class="shot__img"><img src="assets/img/mockup-logs.svg" alt="Logs tab showing a Clear all logs button, an entry count, and a table of Order, Phone, Trigger, Status, Message and Date columns with sent and failed rows." loading="lazy" /></div>
+					<figcaption><b>The Logs tab.</b> Up to the 50 most recent attempts, newest first.</figcaption>
+				</figure>
+				<ul class="legend">
+					<li><span class="num">1</span> <strong>Clear all logs</strong> — deletes every entry (asks to confirm first).</li>
+					<li><span class="num">2</span> <strong>Count</strong> — "Showing the latest N of up to 50 entries."</li>
+					<li><span class="num">3</span> <strong>Columns</strong> — Order, Phone, Trigger, Status, Message, Date.</li>
+					<li><span class="num">4</span> <strong>Status</strong> — a green <span class="pill pill-sent">sent</span> or red <span class="pill pill-failed">failed</span> badge.</li>
+				</ul>
+				<div class="callout callout-warning"><span class="c-ico" aria-hidden="true">⚠️</span><p><strong>Clear all logs</strong> cannot be undone. It only removes the history records — it does not recall any messages already delivered.</p></div>
+			</div>
+		</section>
+
+		<!-- TUTORIALS -->
+		<section class="doc-section" id="tutorials">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🎬</span> Video tutorials</h2>
+				<p class="lead">Prefer to watch? These animated walkthroughs play right here in your browser — no download needed. Use the controls to play, pause, or step through.</p>
+
+				<!-- Tutorial 1: setup -->
+				<div class="tutorial" data-autoplay="true" data-interval="5500">
+					<div class="tutorial__head">
+						<span class="play-ico" aria-hidden="true">▶</span>
+						<div><h3>Tutorial 1 — Set up in 5 steps</h3><p>From install to your first live message.</p></div>
+					</div>
+					<div class="tutorial__bar"><i></i></div>
+					<div class="tutorial__stage">
+						<div class="tutorial__slide active">
+							<img src="assets/img/mockup-meta-console.svg" alt="Step 1: get credentials from Meta" />
+							<div class="tutorial__caption"><span class="step-no">Step 1 of 5</span><p>Grab your <strong>Phone Number ID</strong> and <strong>Access Token</strong> from Meta's API Setup.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-general.svg" alt="Step 2: paste credentials into the General tab" />
+							<div class="tutorial__caption"><span class="step-no">Step 2 of 5</span><p>Open <strong>WooCommerce → Order Notify → General</strong> and paste both values.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-general.svg" alt="Step 3: click Test connection" />
+							<div class="tutorial__caption"><span class="step-no">Step 3 of 5</span><p>Click <strong>Test connection</strong> — wait for the green <strong>✓ Connected</strong>.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-general.svg" alt="Step 4: send a test message then enable notifications" />
+							<div class="tutorial__caption"><span class="step-no">Step 4 of 5</span><p>Send yourself a <strong>test message</strong>, then tick <strong>Enable notifications</strong> and <strong>Save</strong>.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-templates.svg" alt="Step 5: customise your templates" />
+							<div class="tutorial__caption"><span class="step-no">Step 5 of 5</span><p>Open <strong>Message Templates</strong> and make the wording your own. Done! 🎉</p></div>
+						</div>
+					</div>
+					<div class="tutorial__controls">
+						<button class="t-prev" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+						<button class="t-play" aria-label="Play or pause"><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+						<button class="t-next" aria-label="Next step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+						<div class="tutorial__dots" role="tablist" aria-label="Tutorial steps"></div>
+					</div>
+				</div>
+
+				<!-- Tutorial 2: template -->
+				<div class="tutorial" data-autoplay="false" data-interval="5000">
+					<div class="tutorial__head">
+						<span class="play-ico" aria-hidden="true">▶</span>
+						<div><h3>Tutorial 2 — Customise a message template</h3><p>Make the wording match your brand voice.</p></div>
+					</div>
+					<div class="tutorial__bar"><i></i></div>
+					<div class="tutorial__stage">
+						<div class="tutorial__slide active">
+							<img src="assets/img/mockup-templates.svg" alt="Open the Message Templates tab" />
+							<div class="tutorial__caption"><span class="step-no">Step 1 of 3</span><p>Open the <strong>Message Templates</strong> tab.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-templates.svg" alt="Edit the text and drop in placeholders" />
+							<div class="tutorial__caption"><span class="step-no">Step 2 of 3</span><p>Edit the text and drop in placeholders like <strong>{customer_name}</strong> or <strong>{order_total}</strong>.</p></div>
+						</div>
+						<div class="tutorial__slide">
+							<img src="assets/img/mockup-templates.svg" alt="Click Save changes" />
+							<div class="tutorial__caption"><span class="step-no">Step 3 of 3</span><p>Click <strong>Save changes</strong> — the next order uses your new wording.</p></div>
+						</div>
+					</div>
+					<div class="tutorial__controls">
+						<button class="t-prev" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+						<button class="t-play" aria-label="Play or pause"><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+						<button class="t-next" aria-label="Next step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+						<div class="tutorial__dots" role="tablist" aria-label="Tutorial steps"></div>
+					</div>
+				</div>
+
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">🎥</span><p>These walkthroughs use faithful re-creations of the plugin's real screens, so the layout matches what you'll see in your own admin.</p></div>
+			</div>
+		</section>
+
+		<!-- TRIGGERS -->
+		<section class="doc-section" id="triggers">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">⚡</span> When messages send</h2>
+				<p class="lead">Understanding exactly what triggers a message helps you set expectations.</p>
+				<div class="table-wrap">
+					<table class="doc-table">
+						<thead><tr><th>Trigger</th><th>Sends when…</th><th>Plan</th></tr></thead>
+						<tbody>
+							<tr><td><strong>New order</strong></td><td>An order is created at checkout</td><td><span class="pill pill-free">Free</span></td></tr>
+							<tr><td><strong>Payment confirmed</strong></td><td>Payment is completed for an order</td><td><span class="pill pill-free">Free</span></td></tr>
+							<tr><td>Order processing</td><td>Status changes to Processing</td><td><span class="pill pill-pro">Premium</span></td></tr>
+							<tr><td>Order shipped</td><td>Order is marked shipped</td><td><span class="pill pill-pro">Premium</span></td></tr>
+							<tr><td>Order completed</td><td>Status changes to Completed</td><td><span class="pill pill-pro">Premium</span></td></tr>
+							<tr><td>Order cancelled</td><td>Status changes to Cancelled</td><td><span class="pill pill-pro">Premium</span></td></tr>
+							<tr><td>Order refunded</td><td>A refund is issued</td><td><span class="pill pill-pro">Premium</span></td></tr>
+						</tbody>
+					</table>
+				</div>
+				<h3>Two conditions must be met</h3>
+				<p>A customer message is only sent when <strong>both</strong> are true:</p>
+				<ul>
+					<li><strong>Enable notifications</strong> is switched on in the General tab.</li>
+					<li>The order has a <strong>billing phone number</strong> (WhatsApp needs a number to reach).</li>
+				</ul>
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">ℹ️</span><p>Premium triggers appear in the Templates tab so you can preview them, but they are <strong>not active</strong> in the free version — only New order and Payment confirmed send messages today.</p></div>
+			</div>
+		</section>
+
+		<!-- TROUBLESHOOTING -->
+		<section class="doc-section" id="troubleshooting">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🛠️</span> Troubleshooting</h2>
+				<p class="lead">Most issues come down to credentials, the master switch, or a missing phone number.</p>
+				<div class="table-wrap">
+					<table class="doc-table">
+						<thead><tr><th>Symptom</th><th>Likely cause &amp; fix</th></tr></thead>
+						<tbody>
+							<tr><td>"Test connection" fails</td><td>Double-check the Phone Number ID and Access Token. The error text comes straight from Meta — a 401/190 usually means an expired or wrong token.</td></tr>
+							<tr><td>Messages fail immediately</td><td>Make sure your sender phone number is <strong>Verified</strong> and active in Meta's API Setup. An unverified number can't send messages even with correct credentials.</td></tr>
+							<tr><td>Messages stopped after a day</td><td>You're using a <strong>temporary</strong> 24-hour token. Generate a permanent System User token in Meta and paste it in.</td></tr>
+							<tr><td>No message on a new order</td><td>Is <strong>Enable notifications</strong> on? Did the order include a billing phone? Check the <strong>Logs</strong> tab for a failed row and its reason.</td></tr>
+							<tr><td>Customer didn't receive it, but the log says "sent"</td><td>Meta accepted it. Confirm the number is in correct international format and that the customer hasn't blocked business messages. With a new WhatsApp Business number, customers may need to have saved your number as a contact to receive the first message.</td></tr>
+							<tr><td>Plugin menu missing</td><td>WooCommerce must be active, and your user needs the <strong>manage_woocommerce</strong> capability (Shop manager or Administrator).</td></tr>
+							<tr><td>Admin alert not arriving</td><td>Set the <strong>Admin phone number</strong>, tick <strong>Notify admin</strong>, and remember it fires only on <em>new</em> orders.</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<!-- FAQ -->
+		<section class="doc-section" id="faq">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">❓</span> Frequently asked questions</h2>
+				<div class="faq">
+					<details open><summary>Does this plugin require WooCommerce?</summary><div class="faq__body"><p>Yes. WooCommerce must be installed and active. The plugin hooks into WooCommerce order events.</p></div></details>
+					<details><summary>Which WhatsApp API does it use?</summary><div class="faq__body"><p>The official Meta (Facebook) WhatsApp Business Cloud API, which is free for the first 1,000 conversations per month.</p></div></details>
+					<details><summary>Is it free? Are there messaging fees?</summary><div class="faq__body"><p>The plugin is free, and Meta charges nothing for the first 1,000 conversations each month. Beyond that, Meta's own conversation pricing applies — the plugin author takes no cut.</p></div></details>
+					<details><summary>What counts as a "conversation"?</summary><div class="faq__body"><p>In Meta's billing, a <strong>conversation</strong> is a 24-hour window of messages between your WhatsApp Business number and one customer — not a single message. If you send an order notification and a payment confirmation to the same customer within 24 hours, that's counted as one conversation, not two.</p></div></details>
+					<details><summary>Where are my API credentials stored?</summary><div class="faq__body"><p>In your own site's database. The access token is <strong>encrypted at rest</strong> and only ever transmitted to Meta's API when a message is sent — never to the plugin author.</p></div></details>
+					<details><summary>Can my customers reply?</summary><div class="faq__body"><p>Messages are sent from your Meta WhatsApp number, so replies land in your Meta/WhatsApp Business inbox — not in WordPress. This plugin handles outbound notifications.</p></div></details>
+					<details><summary>Is it compatible with WooCommerce HPOS?</summary><div class="faq__body"><p>Yes. It declares compatibility with High-Performance Order Storage and uses <code>wc_get_order()</code> rather than querying posts directly.</p></div></details>
+					<details><summary>What happens if an order has no phone number?</summary><div class="faq__body"><p>No customer message is sent — WhatsApp needs a number. The plugin simply skips it.</p></div></details>
+					<details><summary>Can I send to multiple admin numbers?</summary><div class="faq__body"><p>The free version supports one admin number. Multiple admin numbers are planned for the Premium version.</p></div></details>
+				</div>
+			</div>
+		</section>
+
+		<!-- FREE VS PRO -->
+		<section class="doc-section" id="free-pro">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">⭐</span> Free vs Premium</h2>
+				<p class="lead">Everything you need to start is in the free version. Premium adds more triggers and power features (coming soon).</p>
+				<div class="plan-grid">
+					<div class="plan">
+						<div class="plan__name">🆓 Free</div>
+						<p class="plan__sub">Available now</p>
+						<ul>
+							<li><span class="yes">✓</span> New order &amp; Payment confirmed notifications</li>
+							<li><span class="yes">✓</span> Editable templates with dynamic placeholders</li>
+							<li><span class="yes">✓</span> One admin WhatsApp alert number</li>
+							<li><span class="yes">✓</span> Delivery log with one-click clear</li>
+							<li><span class="yes">✓</span> Test connection &amp; send test message</li>
+							<li><span class="yes">✓</span> Full WooCommerce HPOS compatibility</li>
+						</ul>
+					</div>
+					<div class="plan is-pro">
+						<div class="plan__name">⭐ Premium <span class="pill pill-pro">coming soon</span></div>
+						<p class="plan__sub">Planned features</p>
+						<ul>
+							<li><span class="soon">★</span> Processing, Shipped, Completed, Cancelled &amp; Refunded triggers</li>
+							<li><span class="soon">★</span> Multiple admin notification numbers</li>
+							<li><span class="soon">★</span> Send scheduling / delay</li>
+							<li><span class="soon">★</span> CSV export of the message log</li>
+							<li><span class="soon">★</span> Multisite support</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- PRIVACY -->
+		<section class="doc-section" id="privacy">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">🔒</span> Privacy &amp; security</h2>
+				<p class="lead">Your data stays between your store and Meta. Here's exactly what happens.</p>
+				<h3>What data is sent, and when</h3>
+				<p>When an enabled order event fires (or you click Test / Send test), the plugin sends to <span class="chip">graph.facebook.com</span>: the recipient phone number, the composed message text (which may include the order number, customer name, total and item names), your Phone Number ID and your access token. <strong>Nothing is sent until you enter your own Meta credentials and enable the plugin</strong>, and no data is ever sent to the plugin author.</p>
+				<h3>How credentials are protected</h3>
+				<div class="cards">
+					<div class="card"><div class="card__ico">🔐</div><h4>Encrypted at rest</h4><p>Your access token is encrypted in the database, keyed to your site's secret salts.</p></div>
+					<div class="card"><div class="card__ico">🙈</div><h4>Never echoed back</h4><p>The admin screen only shows a masked hint (<span class="chip">••••7a3F</span>), never the full token.</p></div>
+					<div class="card"><div class="card__ico">🛡️</div><h4>Locked-down API</h4><p>Every request needs a valid nonce <em>and</em> the <span class="chip">manage_woocommerce</span> capability.</p></div>
+					<div class="card"><div class="card__ico">🔗</div><h4>HTTPS only</h4><p>Messages travel over verified TLS connections to Meta.</p></div>
+				</div>
+				<div class="callout callout-info"><span class="c-ico" aria-hidden="true">📜</span><p>By using Meta's API you agree to Meta's <a href="https://www.facebook.com/terms" rel="noopener" target="_blank">Terms</a>, the <a href="https://www.whatsapp.com/legal/business-policy/" rel="noopener" target="_blank">WhatsApp Business Messaging Policy</a>, and the <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Privacy Policy</a>.</p></div>
+			</div>
+		</section>
+
+		<!-- DEVELOPERS -->
+		<section class="doc-section" id="developers">
+			<div class="container">
+				<h2><span class="ico" aria-hidden="true">{ }</span> For developers</h2>
+				<p class="lead">Extend the plugin with these WordPress hooks. Add the snippets to your theme's <span class="chip">functions.php</span> or a small custom plugin.</p>
+
+				<h3>Cancel or allow a send</h3>
+				<p>Filter <span class="chip">order_notify_for_woocommerce_should_send</span> to stop a message conditionally.</p>
+				<div class="code-block" data-lang="php"><pre><code><span class="tok-c">// Don't notify for orders under $10.</span>
+<span class="tok-f">add_filter</span>( <span class="tok-s">'order_notify_for_woocommerce_should_send'</span>, <span class="tok-k">function</span> ( <span class="tok-v">$send</span>, <span class="tok-v">$order</span>, <span class="tok-v">$trigger</span> ) {
+    <span class="tok-k">if</span> ( <span class="tok-v">$order</span>->get_total() < <span class="tok-s">10</span> ) {
+        <span class="tok-k">return</span> <span class="tok-k">false</span>;
+    }
+    <span class="tok-k">return</span> <span class="tok-v">$send</span>;
+}, <span class="tok-s">10</span>, <span class="tok-s">3</span> );</code></pre></div>
+
+				<h3>Add or change placeholders</h3>
+				<p>Filter <span class="chip">order_notify_for_woocommerce_template_replacements</span> to inject your own tokens.</p>
+				<div class="code-block" data-lang="php"><pre><code><span class="tok-f">add_filter</span>( <span class="tok-s">'order_notify_for_woocommerce_template_replacements'</span>, <span class="tok-k">function</span> ( <span class="tok-v">$map</span>, <span class="tok-v">$order</span> ) {
+    <span class="tok-v">$map</span>[<span class="tok-s">'{tracking_url}'</span>] = <span class="tok-v">$order</span>->get_meta( <span class="tok-s">'_tracking_url'</span> );
+    <span class="tok-k">return</span> <span class="tok-v">$map</span>;
+}, <span class="tok-s">10</span>, <span class="tok-s">2</span> );</code></pre></div>
+
+				<h3>React after a send attempt</h3>
+				<p>Action <span class="chip">order_notify_for_woocommerce_message_sent</span> fires after every attempt (success or failure).</p>
+				<div class="code-block" data-lang="php"><pre><code><span class="tok-f">add_action</span>( <span class="tok-s">'order_notify_for_woocommerce_message_sent'</span>, <span class="tok-k">function</span> ( <span class="tok-v">$result</span>, <span class="tok-v">$order_id</span>, <span class="tok-v">$trigger</span> ) {
+    <span class="tok-k">if</span> ( <span class="tok-k">empty</span>( <span class="tok-v">$result</span>[<span class="tok-s">'success'</span>] ) ) {
+        <span class="tok-f">error_log</span>( <span class="tok-s">"WhatsApp failed for order {$order_id}"</span> );
+    }
+}, <span class="tok-s">10</span>, <span class="tok-s">3</span> );</code></pre></div>
+
+				<div class="callout callout-tip"><span class="c-ico" aria-hidden="true">🧩</span><p>The plugin exposes a REST API under the <span class="chip">order-notify-for-woocommerce/v1</span> namespace (settings, templates, logs, test-connection, send-test). Every route is protected by a nonce and the <span class="chip">manage_woocommerce</span> capability.</p></div>
+			</div>
+		</section>
+
+		<!-- FOOTER -->
+		<footer class="footer">
+			<div class="container">
+				<p>Order Notify for WooCommerce · v1.0.0 · by Hookstack</p>
+				<p><a href="#top">↑ Back to top</a></p>
+			</div>
+		</footer>
+	</main>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+	<button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+	<img id="lightboxImg" src="" alt="" />
+</div>
+
+<script src="assets/js/docs.js" defer></script>
+</body>
+</html>
