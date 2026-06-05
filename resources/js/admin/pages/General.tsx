@@ -1,7 +1,7 @@
 /**
  * General settings — Meta API credentials, enable toggle, admin alerts.
  */
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
 	useSaveSettings,
 	useSendTest,
@@ -21,11 +21,15 @@ export const General = () => {
 	const [adminPhone, setAdminPhone] = useState('');
 	const [notifyAdmin, setNotifyAdmin] = useState(false);
 	const [showToken, setShowToken] = useState(false);
+	const initialised = useRef(false);
 
 	useEffect(() => {
-		if (!data) {
+		// Seed the form once; a later cache refresh must not overwrite edits
+		// the user is in the middle of making.
+		if (!data || initialised.current) {
 			return;
 		}
+		initialised.current = true;
 
 		setEnabled(data.enabled);
 		setPhoneNumberId(data.phoneNumberId);
@@ -159,6 +163,24 @@ export const General = () => {
 							>
 								{showToken ? 'Hide' : 'Show'}
 							</button>
+							{data?.hasAccessToken && (
+								<button
+									type="button"
+									className="button"
+									style={{ marginLeft: '8px' }}
+									disabled={save.isPending}
+									onClick={() => {
+										// Explicit removal of the stored token;
+										// a blank field only ever means "keep".
+										setAccessToken('');
+										save.mutate({
+											clearAccessToken: true,
+										});
+									}}
+								>
+									Remove token
+								</button>
+							)}
 						</td>
 					</tr>
 				</tbody>

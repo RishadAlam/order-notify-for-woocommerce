@@ -5,18 +5,27 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
 	clearLogs,
 	fetchLogs,
+	fetchOptions,
+	fetchProductsByIds,
 	fetchSettings,
+	fetchTemplateLibrary,
 	fetchTemplates,
 	saveSettings,
+	saveTemplateLibrary,
 	saveTemplates,
+	searchProducts,
 	sendTest,
 	testConnection,
+	type ProductOption,
 } from '../api/endpoints';
 import type {
 	ApiResult,
 	ClearResult,
+	LibraryTemplate,
 	LogsResponse,
+	OptionsResponse,
 	Settings,
+	TemplateLibraryResponse,
 	TemplatesResponse,
 } from '../types/api';
 
@@ -70,3 +79,43 @@ export const useTestConnection = () =>
 
 export const useSendTest = () =>
 	useMutation<ApiResult, Error, string>({ mutationFn: sendTest });
+
+export const useTemplateLibrary = () =>
+	useQuery<TemplateLibraryResponse>({
+		queryKey: ['template-library'],
+		queryFn: fetchTemplateLibrary,
+	});
+
+export const useSaveTemplateLibrary = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation<TemplateLibraryResponse, Error, LibraryTemplate[]>({
+		mutationFn: saveTemplateLibrary,
+		onSuccess: (data) => {
+			queryClient.setQueryData(['template-library'], data);
+		},
+	});
+};
+
+export const useOptions = () =>
+	useQuery<OptionsResponse>({
+		queryKey: ['options'],
+		queryFn: fetchOptions,
+		staleTime: 5 * 60_000,
+	});
+
+export const useProductSearch = (search: string) =>
+	useQuery<ProductOption[]>({
+		queryKey: ['products', search],
+		queryFn: () => searchProducts(search),
+		enabled: search.trim().length >= 2,
+		staleTime: 60_000,
+	});
+
+export const useProductsByIds = (ids: number[]) =>
+	useQuery<ProductOption[]>({
+		queryKey: ['products', 'by-ids', [...ids].sort().join(',')],
+		queryFn: () => fetchProductsByIds(ids),
+		enabled: ids.length > 0,
+		staleTime: 60_000,
+	});

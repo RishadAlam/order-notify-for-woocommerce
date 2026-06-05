@@ -14,9 +14,12 @@ defined( 'ABSPATH' ) || exit;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use OrderNotifyForWoocommerce\Core\Application;
 use OrderNotifyForWoocommerce\Core\ServiceProvider;
+use OrderNotifyForWoocommerce\Services\ConditionMatcher;
 use OrderNotifyForWoocommerce\Services\OrderNotifier;
 use OrderNotifyForWoocommerce\Services\Settings;
 use OrderNotifyForWoocommerce\Services\TemplateEngine;
+use OrderNotifyForWoocommerce\Services\TemplateLibrary;
+use OrderNotifyForWoocommerce\Services\TemplateSelector;
 use OrderNotifyForWoocommerce\Services\WhatsAppApi;
 
 /**
@@ -37,6 +40,9 @@ final class WooCommerceServiceProvider extends ServiceProvider {
 	public function register(): void {
 		$this->app->singleton( Settings::class );
 		$this->app->singleton( TemplateEngine::class );
+		$this->app->singleton( TemplateLibrary::class );
+		$this->app->singleton( ConditionMatcher::class );
+		$this->app->singleton( TemplateSelector::class );
 		$this->app->singleton( OrderNotifier::class );
 
 		$this->app->bind(

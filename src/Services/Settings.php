@@ -38,6 +38,22 @@ final class Settings {
 	public const OPTION_TEMPLATES       = 'order_notify_for_woocommerce_templates';
 
 	/**
+	 * Memoised plaintext access token for the current request.
+	 *
+	 * Settings is a container singleton, so decrypting the token on every
+	 * {@see access_token()} call would repeat the (costly) OpenSSL work many
+	 * times per request. The decrypted value is cached here on first read and
+	 * reused thereafter; {@see update()} resets it to null whenever the token
+	 * option is written or cleared so a save in the same request returns the
+	 * fresh value. `null` means "not yet read"; the empty string is a valid,
+	 * cacheable result (no token stored).
+	 *
+	 * @since 1.1.0
+	 * @var string|null
+	 */
+	private $access_token_cache;
+
+	/**
 	 * Whether customer notifications are enabled.
 	 *
 	 * @since 1.0.0
@@ -73,12 +89,20 @@ final class Settings {
 	/**
 	 * The Meta WhatsApp access token.
 	 *
+	 * The decrypted value is memoised for the lifetime of this instance so the
+	 * OpenSSL decrypt runs at most once per request; {@see update()} clears the
+	 * cache when the token changes.
+	 *
 	 * @since 1.0.0
 	 *
 	 * @return string
 	 */
 	public function access_token(): string {
-		return Crypto::decrypt( (string) get_option( self::OPTION_ACCESS_TOKEN, '' ) );
+		if ( null === $this->access_token_cache ) {
+			$this->access_token_cache = Crypto::decrypt( (string) get_option( self::OPTION_ACCESS_TOKEN, '' ) );
+		}
+
+		return $this->access_token_cache;
 	}
 
 	/**
@@ -169,6 +193,14 @@ final class Settings {
 			update_option( self::OPTION_PHONE_NUMBER_ID, sanitize_text_field( (string) $values['phoneNumberId'] ) );
 		}
 
+		// An explicit clear flag is the only way to remove a stored token; a
+		// blank `accessToken` field always means "keep the existing value".
+		// Reset the memo so the same request reads the now-empty token.
+		if ( array_key_exists( 'clearAccessToken', $values ) && $values['clearAccessToken'] ) {
+			delete_option( self::OPTION_ACCESS_TOKEN );
+			$this->access_token_cache = null;
+		}
+
 		// Only overwrite the token when a non-empty value is supplied, so the
 		// browser can save other fields without re-sending the secret. The
 		// value is encrypted at rest and kept out of the autoload cache.
@@ -177,6 +209,7 @@ final class Settings {
 
 			if ( '' !== $token ) {
 				update_option( self::OPTION_ACCESS_TOKEN, Crypto::encrypt( $token ), false );
+				$this->access_token_cache = null;
 			}
 		}
 

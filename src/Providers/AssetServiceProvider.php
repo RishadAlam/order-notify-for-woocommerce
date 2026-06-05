@@ -122,25 +122,36 @@ final class AssetServiceProvider extends ServiceProvider {
 	 * @return array<string, mixed>|null
 	 */
 	private function entry(): ?array {
-		$path = $this->app->base_path( 'public/build/.vite/manifest.json' );
+		// The manifest is immutable for a deployment; resolve it once per request.
+		static $resolved = false;
+		static $cache    = null;
+
+		if ( $resolved ) {
+			return $cache;
+		}
+
+		$resolved = true;
+		$path     = $this->app->base_path( 'public/build/.vite/manifest.json' );
 
 		if ( ! is_readable( $path ) ) {
-			return null;
+			return $cache;
 		}
 
 		$manifest = wp_json_file_decode( $path, array( 'associative' => true ) );
 
 		if ( ! is_array( $manifest ) ) {
-			return null;
+			return $cache;
 		}
 
 		foreach ( $manifest as $item ) {
 			if ( is_array( $item ) && isset( $item['isEntry'] ) && true === $item['isEntry'] ) {
-				return $item;
+				$cache = $item;
+
+				return $cache;
 			}
 		}
 
-		return null;
+		return $cache;
 	}
 
 	/**

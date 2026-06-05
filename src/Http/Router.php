@@ -226,6 +226,14 @@ final class Router {
 			return $handler( $request );
 		}
 
+		if ( ! is_array( $handler ) || ! isset( $handler[0], $handler[1] ) ) {
+			return new WP_Error(
+				'order_notify_for_woocommerce_invalid_handler',
+				__( 'The route handler is misconfigured.', 'order-notify-for-woocommerce' ),
+				array( 'status' => 500 )
+			);
+		}
+
 		$controller = $this->app->make( $handler[0] );
 		$method     = $handler[1];
 

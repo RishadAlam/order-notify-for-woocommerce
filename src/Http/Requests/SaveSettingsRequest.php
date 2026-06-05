@@ -38,11 +38,12 @@ final class SaveSettingsRequest extends FormRequest {
 	 */
 	public function rules(): array {
 		return array(
-			'enabled'       => 'boolean',
-			'notifyAdmin'   => 'boolean',
-			'phoneNumberId' => 'string|max:191',
-			'accessToken'   => 'string|max:1024',
-			'adminPhone'    => 'string|max:32',
+			'enabled'          => 'boolean',
+			'notifyAdmin'      => 'boolean',
+			'phoneNumberId'    => 'string|max:191',
+			'accessToken'      => 'string|max:1024',
+			'clearAccessToken' => 'boolean',
+			'adminPhone'       => 'string|max:32',
 		);
 	}
 }

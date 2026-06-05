@@ -49,18 +49,28 @@ final class OrderNotifier {
 	private $templates;
 
 	/**
+	 * Template selection engine.
+	 *
+	 * @since 1.1.0
+	 * @var TemplateSelector
+	 */
+	private $selector;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param Application    $app       Application container.
-	 * @param Settings       $settings  Settings repository.
-	 * @param TemplateEngine $templates Template engine.
+	 * @param Application      $app       Application container.
+	 * @param Settings         $settings  Settings repository.
+	 * @param TemplateEngine   $templates Template engine.
+	 * @param TemplateSelector $selector  Template selection engine.
 	 */
-	public function __construct( Application $app, Settings $settings, TemplateEngine $templates ) {
+	public function __construct( Application $app, Settings $settings, TemplateEngine $templates, TemplateSelector $selector ) {
 		$this->app       = $app;
 		$this->settings  = $settings;
 		$this->templates = $templates;
+		$this->selector  = $selector;
 	}
 
 	/**
@@ -109,13 +119,17 @@ final class OrderNotifier {
 			return;
 		}
 
-		$template = $this->templates->get( $trigger );
+		$template = $this->selector->select( $order, $trigger );
 
 		if ( '' === $template ) {
 			return;
 		}
 
 		$message = $this->templates->parse( $template, $order );
+
+		if ( '' === trim( $message ) ) {
+			return;
+		}
 
 		/**
 		 * Allow a notification to be cancelled before it is sent.
@@ -164,7 +178,7 @@ final class OrderNotifier {
 
 		$admin_phone = $this->settings->admin_phone();
 
-		if ( '' === $admin_phone || 'new_order' !== $trigger ) {
+		if ( '' === $admin_phone || 'new_order' !== $trigger || ! $this->settings->has_credentials() ) {
 			return;
 		}
 

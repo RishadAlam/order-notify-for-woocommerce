@@ -16,7 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 use OrderNotifyForWoocommerce\Http\Controllers\ConnectionController;
 use OrderNotifyForWoocommerce\Http\Controllers\LogsController;
+use OrderNotifyForWoocommerce\Http\Controllers\OptionsController;
 use OrderNotifyForWoocommerce\Http\Controllers\SettingsController;
+use OrderNotifyForWoocommerce\Http\Controllers\TemplateLibraryController;
 use OrderNotifyForWoocommerce\Http\Controllers\TemplatesController;
 use OrderNotifyForWoocommerce\Support\Facades\Route;
 
@@ -27,6 +29,12 @@ Route::post( 'settings', array( SettingsController::class, 'update' ) )->middlew
 
 Route::get( 'templates', array( TemplatesController::class, 'index' ) )->middleware( $order_notify_for_woocommerce_guard );
 Route::post( 'templates', array( TemplatesController::class, 'update' ) )->middleware( $order_notify_for_woocommerce_guard );
+
+Route::get( 'template-library', array( TemplateLibraryController::class, 'index' ) )->middleware( $order_notify_for_woocommerce_guard );
+Route::post( 'template-library', array( TemplateLibraryController::class, 'update' ) )->middleware( $order_notify_for_woocommerce_guard );
+
+Route::get( 'options', array( OptionsController::class, 'index' ) )->middleware( $order_notify_for_woocommerce_guard );
+Route::get( 'products', array( OptionsController::class, 'products' ) )->middleware( $order_notify_for_woocommerce_guard );
 
 Route::get( 'logs', array( LogsController::class, 'index' ) )->middleware( $order_notify_for_woocommerce_guard );
 Route::delete( 'logs', array( LogsController::class, 'clear' ) )->middleware( $order_notify_for_woocommerce_guard );

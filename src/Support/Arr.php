@@ -105,4 +105,57 @@ final class Arr {
 
 		return $items;
 	}
+
+	/**
+	 * Sanitise a list into unique, positive integers (reindexed).
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param mixed $values Raw values.
+	 * @return array<int, int>
+	 */
+	public static function ints( $values ): array {
+		if ( ! is_array( $values ) ) {
+			return array();
+		}
+
+		return array_values( array_unique( array_filter( array_map( 'absint', $values ) ) ) );
+	}
+
+	/**
+	 * Sanitise a list into unique, non-empty option keys (reindexed).
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param mixed $values Raw values.
+	 * @return array<int, string>
+	 */
+	public static function keys( $values ): array {
+		if ( ! is_array( $values ) ) {
+			return array();
+		}
+
+		return array_values( array_unique( array_filter( array_map( 'sanitize_key', $values ) ) ) );
+	}
+
+	/**
+	 * Trim a list into unique, non-empty strings (reindexed).
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param mixed $values Raw values.
+	 * @return array<int, string>
+	 */
+	public static function strings( $values ): array {
+		if ( ! is_array( $values ) ) {
+			return array();
+		}
+
+		$trimmed = array_filter(
+			array_map( static fn( $v ): string => trim( (string) $v ), $values ),
+			static fn( string $v ): bool => '' !== $v
+		);
+
+		return array_values( array_unique( $trimmed ) );
+	}
 }

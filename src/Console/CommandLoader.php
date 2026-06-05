@@ -57,8 +57,13 @@ final class CommandLoader {
 			return;
 		}
 
-		WP_CLI::add_command( 'order-notify-for-woocommerce make:controller', $this->app->make( MakeControllerCommand::class ) );
-		WP_CLI::add_command( 'order-notify-for-woocommerce make:model', $this->app->make( MakeModelCommand::class ) );
 		WP_CLI::add_command( 'order-notify-for-woocommerce migrate', $this->app->make( MigrateCommand::class ) );
+
+		// Scaffolding generators are developer tools; hide them outside debug mode
+		// so they do not clutter production WP-CLI for site administrators.
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			WP_CLI::add_command( 'order-notify-for-woocommerce make:controller', $this->app->make( MakeControllerCommand::class ) );
+			WP_CLI::add_command( 'order-notify-for-woocommerce make:model', $this->app->make( MakeModelCommand::class ) );
+		}
 	}
 }
